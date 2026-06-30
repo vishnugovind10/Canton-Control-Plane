@@ -1,0 +1,79 @@
+{
+  "_comment": "Project Synch-Control | Universal Ventures",
+  "registryName": "DTI/ISO 24165 Institutional Asset Metadata Registry",
+  "version": "1.0.0",
+  "assets": [
+    {
+      "assetName": "Wholesale USDC",
+      "dtiCode": "DTI-USDC-WHOLESALE-001",
+      "isoCode": "USDC",
+      "assetClass": "Stablecoin",
+      "settlementRail": "Canton tokenized cash rail",
+      "eligibleCollateral": true,
+      "haircut": 0.02,
+      "minimumTransferAmount": 100000,
+      "synchronizationSensitivity": "HIGH",
+      "complianceFlags": ["KYC_REQUIRED", "SANCTIONS_SCREENING", "INTRADAY_LIQUIDITY_REPORTING"]
+    },
+    {
+      "assetName": "Tokenized US Treasury Bill",
+      "dtiCode": "DTI-USTB-3M-002",
+      "isoCode": "USTB",
+      "assetClass": "GovernmentSecurity",
+      "settlementRail": "Canton tokenized securities rail",
+      "eligibleCollateral": true,
+      "haircut": 0.01,
+      "minimumTransferAmount": 1000000,
+      "synchronizationSensitivity": "MEDIUM",
+      "complianceFlags": ["CUSIP_MAPPING", "ELIGIBLE_HQLA", "REGULATORY_COLLATERAL"]
+    },
+    {
+      "assetName": "Tokenized Euro Commercial Paper",
+      "dtiCode": "DTI-ECP-EUR-003",
+      "isoCode": "ECP",
+      "assetClass": "CommercialPaper",
+      "settlementRail": "Canton European money markets rail",
+      "eligibleCollateral": true,
+      "haircut": 0.04,
+      "minimumTransferAmount": 500000,
+      "synchronizationSensitivity": "MEDIUM",
+      "complianceFlags": ["MIFID_REPORTABLE", "ISSUER_LIMIT_CHECK", "ELIGIBILITY_REVIEW"]
+    },
+    {
+      "assetName": "Institutional Money Market Fund Token",
+      "dtiCode": "DTI-MMF-USD-004",
+      "isoCode": "MMF",
+      "assetClass": "FundToken",
+      "settlementRail": "Canton fund tokenization rail",
+      "eligibleCollateral": true,
+      "haircut": 0.03,
+      "minimumTransferAmount": 250000,
+      "synchronizationSensitivity": "MEDIUM",
+      "complianceFlags": ["NAV_VALIDATION", "TRANSFER_AGENT_SYNC", "INVESTOR_ELIGIBILITY"]
+    },
+    {
+      "assetName": "Repo Collateral Basket Token",
+      "dtiCode": "DTI-RCB-USD-005",
+      "isoCode": "RCB",
+      "assetClass": "CollateralBasket",
+      "settlementRail": "Canton repo collateral rail",
+      "eligibleCollateral": true,
+      "haircut": 0.06,
+      "minimumTransferAmount": 5000000,
+      "synchronizationSensitivity": "HIGH",
+      "complianceFlags": ["TRIPARTY_COLLATERAL", "REHYPOTHECATION_LIMIT", "HAIRCUT_MONITORING"]
+    },
+    {
+      "assetName": "Intraday Credit Facility Token",
+      "dtiCode": "DTI-ICF-USD-006",
+      "isoCode": "ICF",
+      "assetClass": "CreditFacility",
+      "settlementRail": "Canton treasury credit rail",
+      "eligibleCollateral": false,
+      "haircut": 1.0,
+      "minimumTransferAmount": 10000000,
+      "synchronizationSensitivity": "HIGH",
+      "complianceFlags": ["CREDIT_APPROVAL_REQUIRED", "INTRADAY_LIMIT", "TREASURY_AUTHORIZATION"]
+    }
+  ]
+}

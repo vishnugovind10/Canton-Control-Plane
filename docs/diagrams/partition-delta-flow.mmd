@@ -1,0 +1,15 @@
+%% Project Synch-Control | Universal Ventures
+sequenceDiagram
+    participant S as Canton Sequencer
+    participant FX as FX Desk Partition
+    participant RP as Repo Desk Partition
+    participant CU as Custody Partition
+    participant SC as Synch-Control Engine
+    S->>FX: Event batch materialized at offset 2008
+    S->>RP: Event batch pending at offset 2002
+    S->>CU: Event batch materialized at offset 2006
+    FX->>SC: State vector O=2008
+    RP->>SC: State vector O=2002
+    CU->>SC: State vector O=2006
+    SC->>SC: Delta S = 2008 - 2002 = 6
+    SC-->>SC: Verdict HALT_LIQUIDITY_MOVEMENT

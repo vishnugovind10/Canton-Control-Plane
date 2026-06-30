@@ -1,0 +1,48 @@
+{
+  "_comment": "Project Synch-Control | Universal Ventures",
+  "name": "canton-synch-control",
+  "version": "1.0.0",
+  "description": "Enterprise Multi-Tenant Synchronization State Engine for Canton Network deployments. Measures and manages internal synchronization debt (Delta S) across isolated banking partitions.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "ts-node src/index.ts",
+    "simulate": "ts-node --project tsconfig.json ../examples/simulation-run.ts",
+    "simulate:fx-stress": "ts-node --project tsconfig.json ../examples/simulation-run.ts --scenario=fx-stress",
+    "simulate:repo-crunch": "ts-node --project tsconfig.json ../examples/simulation-run.ts --scenario=repo-settlement-crunch",
+    "simulate:full-halt": "ts-node --project tsconfig.json ../examples/simulation-run.ts --scenario=full-divergence-halt",
+    "test": "jest"
+  },
+  "keywords": [
+    "canton-network",
+    "synchronization-debt",
+    "digital-assets",
+    "institutional-finance",
+    "tokenization",
+    "capital-markets",
+    "daml",
+    "settlement",
+    "post-trade"
+  ],
+  "author": "Vishnu | Universal Ventures",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "events": "^3.3.0",
+    "winston": "^3.11.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/node": "^20.0.0",
+    "@types/uuid": "^9.0.0",
+    "ts-node": "^10.9.0",
+    "jest": "^29.0.0",
+    "@types/jest": "^29.0.0",
+    "ts-jest": "^29.0.0"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testPathIgnorePatterns": ["/node_modules/", "/dist/"]
+  }
+}

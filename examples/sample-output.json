@@ -1,0 +1,27 @@
+{
+  "_comment": "Project Synch-Control | Universal Ventures",
+  "simulationScenario": "REPO_SETTLEMENT_CRUNCH",
+  "cycles": [
+    {
+      "cycle": 1,
+      "partitions": {
+        "FX_Desk": { "offset": 2008, "velocity": 145 },
+        "Repo_Desk": { "offset": 2002, "velocity": 410 },
+        "Custody": { "offset": 2006, "velocity": 85 }
+      },
+      "metrics": {
+        "synchronizationDebtDelta": 6,
+        "leadingPartition": "OU=FX_Desk::Bank_Core",
+        "laggingPartition": "OU=Repo_Desk::Bank_Core",
+        "systemicRiskVerdict": "HALT_LIQUIDITY_MOVEMENT",
+        "capitalEfficiencyCoefficient": 0.0,
+        "estimatedCapitalAtRisk": 500000000
+      },
+      "almInstruction": {
+        "action": "BLOCK_CAPITAL_MOVEMENT",
+        "capitalVelocityPct": 0,
+        "complianceRef": "BCBS-239"
+      }
+    }
+  ]
+}

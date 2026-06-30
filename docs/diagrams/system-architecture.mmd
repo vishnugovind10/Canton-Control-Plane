@@ -1,0 +1,15 @@
+%% Project Synch-Control | Universal Ventures
+graph TB
+    classDef canton fill:#0a2a0a,stroke:#2ecc71,stroke-width:2px,color:#fff
+    classDef engine fill:#0a0a2a,stroke:#4a90d9,stroke-width:2px,color:#fff
+    classDef alm fill:#2a1a0a,stroke:#f39c12,stroke-width:2px,color:#fff
+    classDef risk fill:#2a0a0a,stroke:#e74c3c,stroke-width:2px,color:#fff
+
+    SEQ["Canton Domain Sequencer\n(Asynchronous Event Stream)"]:::canton
+    SEQ -->|"Async gRPC stream\nPartition A events"| PA["FX Desk Partition\nPartyID: OU=FX_Desk::Bank_Core\nOffset: materializing..."]:::canton
+    SEQ -->|"Async gRPC stream\nPartition B events"| PB["Repo Desk Partition\nPartyID: OU=Repo_Desk::Bank_Core\nOffset: materializing..."]:::canton
+    SEQ -->|"Async gRPC stream\nPartition C events"| PC["Custody Partition\nPartyID: OU=Custody::Bank_Core\nOffset: materializing..."]:::canton
+    PA & PB & PC -->|"State vectors\ningested"| SC["SYNCH-CONTROL ENGINE\nDelta S = O_max - O_min\nCapital Efficiency Coefficient\nSystemic Risk Verdict"]:::engine
+    SC -->|"OPTIMAL: full velocity"| ALM["ALM System\nCapital Routing\nTreasury Allocation"]:::alm
+    SC -->|"DEGRADED: 20% haircut"| ALM
+    SC -->|"HALT: block movement"| RISK["Risk Management\nAlert: State Divergence\nManual Review Required"]:::risk

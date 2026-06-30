@@ -1,0 +1,34 @@
+{
+  "_comment": "Project Synch-Control | Universal Ventures",
+  "topologyName": "Bank Core Canton Partition Topology",
+  "version": "1.0.0",
+  "partitions": {
+    "FX_DESK": {
+      "partyId": "OU=FX_Desk::Bank_Core",
+      "divisionName": "Global Markets FX Desk",
+      "businessLine": "Foreign Exchange and Tokenized Cash",
+      "expectedEventVelocity": 145,
+      "maxTolerableOffsetLag": 3,
+      "almIntegrationEndpoint": "${?ALM_FX_ENDPOINT}",
+      "riskThresholdProfile": "HIGH_VELOCITY_CASH"
+    },
+    "REPO_DESK": {
+      "partyId": "OU=Repo_Desk::Bank_Core",
+      "divisionName": "Secured Financing Repo Desk",
+      "businessLine": "Repo, Reverse Repo, and Collateral Mobility",
+      "expectedEventVelocity": 410,
+      "maxTolerableOffsetLag": 3,
+      "almIntegrationEndpoint": "${?ALM_REPO_ENDPOINT}",
+      "riskThresholdProfile": "COLLATERAL_CRITICAL"
+    },
+    "CUSTODY": {
+      "partyId": "OU=Custody::Bank_Core",
+      "divisionName": "Institutional Custody",
+      "businessLine": "Safekeeping, Asset Servicing, and Settlement Control",
+      "expectedEventVelocity": 85,
+      "maxTolerableOffsetLag": 4,
+      "almIntegrationEndpoint": "${?ALM_CUSTODY_ENDPOINT}",
+      "riskThresholdProfile": "STEADY_STATE_CUSTODY"
+    }
+  }
+}

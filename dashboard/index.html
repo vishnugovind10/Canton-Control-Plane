@@ -1,0 +1,293 @@
+<!-- Project Synch-Control | Universal Ventures -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Synch-Control</title>
+  <style>
+    :root {
+      --bg: #0d1b2a;
+      --panel: #12263a;
+      --panel-2: #172f46;
+      --text: #e6eef8;
+      --muted: #9fb4c9;
+      --accent: #4a90d9;
+      --green: #2ecc71;
+      --amber: #f39c12;
+      --red: #e74c3c;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: #081522;
+    }
+    header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    header span { color: var(--muted); font-size: 13px; }
+    main { padding: 20px; display: grid; gap: 16px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--accent);
+      background: #0b2238;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    button:hover { background: #12395c; }
+    .top-grid, .bottom-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .bottom-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 160px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 14px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    .gauge {
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 8px auto;
+      background: conic-gradient(var(--green) 0deg, var(--green) 0deg, #23384c 0deg);
+    }
+    .gauge-inner {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--panel);
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .delta-value, .capital-value {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .badge {
+      display: block;
+      margin: 16px auto 0;
+      width: fit-content;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #20364c;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+    .feed { height: 230px; overflow: auto; display: grid; gap: 8px; align-content: start; }
+    .feed-entry { background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 13px; }
+    .chart { width: 100%; height: 230px; background: #0a1724; border-radius: 6px; border: 1px solid var(--border); }
+    @media (max-width: 900px) {
+      .top-grid, .bottom-grid { grid-template-columns: 1fr; }
+      header { align-items: flex-start; flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Project Synch-Control | Enterprise Synchronization State Engine</h1>
+    <span>Universal Ventures</span>
+  </header>
+  <main>
+    <section class="controls">
+      <button data-scenario="normal">Normal Operations</button>
+      <button data-scenario="fx-stress">FX Stress</button>
+      <button data-scenario="repo-settlement-crunch">Repo Settlement Crunch</button>
+    </section>
+    <section class="top-grid">
+      <div class="panel">
+        <h2>Synchronization Debt Index</h2>
+        <div id="sdiGauge" class="gauge"><div id="sdiValue" class="gauge-inner">0</div></div>
+      </div>
+      <div class="panel">
+        <h2>Delta S</h2>
+        <div id="deltaValue" class="delta-value">0</div>
+        <span id="verdictBadge" class="badge">OPTIMAL_FLUID_CAPITAL</span>
+      </div>
+      <div class="panel">
+        <h2>Capital Velocity Permitted</h2>
+        <div id="capitalValue" class="capital-value">100%</div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Partition State Matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Division Name</th>
+            <th>PartyID</th>
+            <th>Materialized Offset</th>
+            <th>Event Velocity</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="partitionRows"></tbody>
+      </table>
+    </section>
+    <section class="bottom-grid">
+      <div class="panel">
+        <h2>Delta S Time Series</h2>
+        <svg id="chart" class="chart" viewBox="0 0 640 230" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="panel">
+        <h2>ALM Directive Feed</h2>
+        <div id="feed" class="feed"></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const parties = {
+      fx: { division: 'FX_Desk', partyId: 'OU=FX_Desk::Bank_Core', velocity: 145 },
+      repo: { division: 'Repo_Desk', partyId: 'OU=Repo_Desk::Bank_Core', velocity: 410 },
+      custody: { division: 'Custody', partyId: 'OU=Custody::Bank_Core', velocity: 85 }
+    };
+    const scenarios = {
+      normal: extend([
+        [2001,2001,2001],[2002,2001,2002],[2003,2002,2003],[2004,2004,2004],[2005,2004,2005],
+        [2006,2005,2006],[2007,2007,2007],[2008,2007,2008],[2009,2008,2009],[2010,2010,2010]
+      ]),
+      'fx-stress': extend([
+        [2004,2002,2003],[2008,2005,2006],[2012,2008,2010],[2016,2012,2014],[2020,2017,2018],
+        [2023,2020,2022],[2025,2023,2024],[2027,2026,2027],[2029,2028,2029],[2030,2030,2030]
+      ]),
+      'repo-settlement-crunch': extend([
+        [2008,2002,2006],[2016,2006,2012],[2024,2011,2018],[2032,2018,2025],[2040,2028,2034],
+        [2048,2040,2044],[2053,2048,2050],[2056,2054,2055],[2058,2057,2058],[2060,2060,2060]
+      ])
+    };
+    let timer = null;
+    let history = [];
+    let feed = [];
+
+    document.querySelectorAll('button[data-scenario]').forEach((button) => {
+      button.addEventListener('click', () => runScenario(button.dataset.scenario));
+    });
+
+    function extend(rows) {
+      const copy = rows.slice();
+      while (copy.length < 15) {
+        const last = copy[copy.length - 1];
+        copy.push([last[0] + 1, last[1] + 1, last[2] + 1]);
+      }
+      return copy;
+    }
+
+    function runScenario(name) {
+      if (timer) window.clearInterval(timer);
+      history = [];
+      feed = [];
+      let cycle = 0;
+      update(scenarios[name][cycle]);
+      timer = window.setInterval(() => {
+        cycle += 1;
+        if (cycle >= scenarios[name].length) {
+          window.clearInterval(timer);
+          timer = null;
+          return;
+        }
+        update(scenarios[name][cycle]);
+      }, 800);
+    }
+
+    function update(row) {
+      const partitions = [
+        { ...parties.fx, offset: row[0] },
+        { ...parties.repo, offset: row[1] },
+        { ...parties.custody, offset: row[2] }
+      ];
+      const offsets = partitions.map((partition) => partition.offset);
+      const max = Math.max(...offsets);
+      const min = Math.min(...offsets);
+      const delta = max - min;
+      const leading = partitions.find((partition) => partition.offset === max);
+      const lagging = partitions.find((partition) => partition.offset === min);
+      const verdict = delta >= 6 ? 'HALT_LIQUIDITY_MOVEMENT' : delta === 0 ? 'OPTIMAL_FLUID_CAPITAL' : 'DEGRADED_VELOCITY_PRE_FUNDING_WARNING';
+      const capital = verdict === 'HALT_LIQUIDITY_MOVEMENT' ? 0 : verdict === 'OPTIMAL_FLUID_CAPITAL' ? 100 : 80;
+      const sdi = Math.min(100, Math.round(delta * 12 + (capital === 80 ? 12 : 0) + (capital === 0 ? 24 : 0)));
+      history.push(delta);
+      if (history.length > 20) history.shift();
+      feed.unshift({ time: new Date().toLocaleTimeString(), action: capital === 100 ? 'PERMIT' : capital === 80 ? 'HAIRCUT' : 'HALT', capital });
+      if (feed.length > 10) feed.pop();
+
+      paintGauges(sdi, delta, verdict, capital);
+      paintTable(partitions, max, min);
+      paintChart();
+      paintFeed();
+    }
+
+    function colorFor(value, type) {
+      if (type === 'delta') return value === 0 ? 'var(--green)' : value <= 3 ? 'var(--amber)' : 'var(--red)';
+      return value <= 25 ? 'var(--green)' : value <= 50 ? 'var(--amber)' : 'var(--red)';
+    }
+
+    function paintGauges(sdi, delta, verdict, capital) {
+      const sdiColor = colorFor(sdi, 'sdi');
+      document.getElementById('sdiGauge').style.background = `conic-gradient(${sdiColor} ${sdi * 3.6}deg, #23384c 0deg)`;
+      document.getElementById('sdiValue').textContent = String(sdi);
+      const deltaEl = document.getElementById('deltaValue');
+      deltaEl.textContent = String(delta);
+      deltaEl.style.color = colorFor(delta, 'delta');
+      const badge = document.getElementById('verdictBadge');
+      badge.textContent = verdict;
+      badge.style.background = colorFor(delta, 'delta');
+      badge.style.color = '#07111d';
+      const capitalEl = document.getElementById('capitalValue');
+      capitalEl.textContent = `${capital}%`;
+      capitalEl.style.color = capital === 100 ? 'var(--green)' : capital === 80 ? 'var(--amber)' : 'var(--red)';
+    }
+
+    function paintTable(partitions, max, min) {
+      document.getElementById('partitionRows').innerHTML = partitions.map((partition) => {
+        const lag = max - partition.offset;
+        const statusColor = lag === 0 ? 'var(--green)' : lag <= 3 ? 'var(--amber)' : 'var(--red)';
+        const label = partition.offset === min && max - min > 3 ? 'critical lag' : lag === 0 ? 'aligned' : 'lagging';
+        return `<tr><td>${partition.division}</td><td>${partition.partyId}</td><td>${partition.offset}</td><td>${partition.velocity}/sec</td><td><span class="dot" style="background:${statusColor}"></span>${label}</td></tr>`;
+      }).join('');
+    }
+
+    function paintChart() {
+      const points = history.map((delta, index) => {
+        const x = 24 + index * (592 / Math.max(1, history.length - 1));
+        const y = 200 - Math.min(10, delta) * 18;
+        return `${x},${y}`;
+      }).join(' ');
+      document.getElementById('chart').innerHTML = `
+        <line x1="24" y1="146" x2="616" y2="146" stroke="#f39c12" stroke-dasharray="4 4"/>
+        <line x1="24" y1="92" x2="616" y2="92" stroke="#e74c3c" stroke-dasharray="4 4"/>
+        <text x="28" y="140" fill="#f39c12" font-size="11">Delta S 3</text>
+        <text x="28" y="86" fill="#e74c3c" font-size="11">Delta S 6</text>
+        <polyline fill="none" stroke="#4a90d9" stroke-width="3" points="${points}"/>
+      `;
+    }
+
+    function paintFeed() {
+      document.getElementById('feed').innerHTML = feed.map((entry) => `<div class="feed-entry"><strong>${entry.time}</strong> ${entry.action}<br>${entry.capital}% capital velocity</div>`).join('');
+    }
+
+    runScenario('normal');
+  </script>
+</body>
+</html>
