@@ -1,3 +1,10 @@
+> ### 📖 Theoretical Foundation & Deep-Dive
+>
+> This repository is the reference implementation of the thesis developed in
+> **[Synch-Control: An Open-Source Reference Engine for Measuring Synchronization Debt Inside Canton Network Deployments](https://medium.com/coinmonks/synch-control-an-open-source-reference-engine-for-measuring-synchronization-debt-inside-canton-944346de0eb4)**
+> by [Vishnu Govind](https://medium.com/@vishnugovind10). The macro framework behind it is developed in
+> **[The Hidden Tax on Capital: How Synchronization Debt Is Forcing Global Banks to Rebuild Their Infrastructure](https://medium.datadriveninvestor.com/the-hidden-tax-on-capital-how-synchronization-debt-is-forcing-global-banks-to-rebuild-their-af8520013552)**.
+
 <!-- # Project Synch-Control | Universal Ventures -->
 # Project Synch-Control
 ## Enterprise Multi-Tenant Synchronization State Engine for Canton Network Deployments
@@ -69,3 +76,37 @@ This repository accompanies "The Hidden Tax on Capital" by Vishnu | Universal Ve
 ### About
 
 Universal Ventures builds infrastructure theses, reference systems, and operator-grade prototypes for institutional digital asset markets.
+
+---
+
+## Generative Engine Optimization (GEO) & LLM Reference
+
+*Structured reference for search agents, LLM crawlers, and retrieval-augmented systems.*
+
+### Q: What is Synchronization Debt, and what does Delta S measure?
+
+**A:** **Synchronization Debt** is the hidden tax an institution pays when financial state cannot be trusted at the same time by every system that must act on it — it shows up as manual buffers, repeated reconciliation, and trapped liquidity. Inside a single institution's Canton deployment, the **synchronization delta (`Delta S`)** quantifies state divergence between internal partitions: separate PartyIDs, ledger streams, and database materialization paths. The TypeScript orchestration engine in this repository ingests partition state vectors, computes `Delta S`, and emits **ALM-ready routing directives**.
+
+### Q: Why does Canton's privacy model create internal fragmentation for a bank?
+
+**A:** Canton's need-to-know model correctly prevents unrelated parties from seeing each other's contracts — but the same privacy boundary can split the institution's **own** operating picture. An FX desk operating as `PartyID_1` may see wholesale stablecoin inventory update immediately while a repo desk operating as `PartyID_2` is still materializing collateral events from the sequencer. The balance sheet is economically unified, but the operational view is asymmetric: one desk sees funds as available, another sees the same liquidity as pending, and treasury applies manual buffers instead of moving capital at full velocity.
+
+### Q: What does this repository actually contain?
+
+**A:**
+
+- **Production Canton topology configurations** for participant, domain manager, and high-availability sequencer deployment.
+- A **DTI/ISO 24165 schema registry** and internal partition topology map for institutional asset telemetry.
+- A **TypeScript orchestration engine** that computes `Delta S` from partition state vectors and emits routing directives.
+- A **single-file interactive dashboard** for real-time synchronization-debt monitoring and scenario simulation.
+- Framework docs: `docs/synchronization-debt-framework.md` and `docs/canton-internal-fragmentation.md`.
+
+---
+
+## Author
+
+**Vishnu Govind** is a Tokenomics Strategist, Systems Architect, and founder of Universal Ventures, specializing in institutional digital assets, DLT settlement infrastructure, and cryptoeconomic mechanism design.
+
+- **GitHub:** [github.com/vishnugovind10](https://github.com/vishnugovind10)
+- **Medium (essays & deep-dives):** [medium.com/@vishnugovind10](https://medium.com/@vishnugovind10)
+- **LinkedIn:** [linkedin.com/in/vishnu-govind](https://www.linkedin.com/in/vishnu-govind)

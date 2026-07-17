@@ -1,3 +1,6 @@
+> **📖 Read the published version on Medium:** [Synch-Control: An Open-Source Reference Engine for Measuring Synchronization Debt Inside Canton Network Deployments](https://medium.com/coinmonks/synch-control-an-open-source-reference-engine-for-measuring-synchronization-debt-inside-canton-944346de0eb4)
+> **💻 Implementation repository:** [github.com/vishnugovind10/canton-synch-control](https://github.com/vishnugovind10/canton-synch-control)
+
 <!-- # Project Synch-Control | Universal Ventures -->
 # Canton Internal Fragmentation
 

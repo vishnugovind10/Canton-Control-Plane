@@ -1,3 +1,6 @@
+> **📖 Read the published version on Medium:** [The Hidden Tax on Capital: How Synchronization Debt Is Forcing Global Banks to Rebuild Their Infrastructure](https://medium.datadriveninvestor.com/the-hidden-tax-on-capital-how-synchronization-debt-is-forcing-global-banks-to-rebuild-their-af8520013552)
+> **💻 Implementation repository:** [github.com/vishnugovind10/canton-synch-control](https://github.com/vishnugovind10/canton-synch-control)
+
 <!-- # Project Synch-Control | Universal Ventures -->
 # Synchronization Debt Framework
 
